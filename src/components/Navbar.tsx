@@ -59,7 +59,7 @@ export default function Navbar() {
                 {profileData.name}
               </span>
               <span className="hidden font-mono text-[11px] text-muted sm:inline-block">
-                Software Developer
+                Software Engineer
               </span>
             </div>
           </a>

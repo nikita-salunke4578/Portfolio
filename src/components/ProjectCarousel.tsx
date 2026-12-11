@@ -29,7 +29,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
     <motion.article
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
-      className="group flex h-full w-[85vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface shadow-card transition-colors duration-300 hover:border-sage-border hover:shadow-card-hover sm:w-[440px] lg:w-[500px]"
+      className="group flex h-full w-[85vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface shadow-card transition-colors duration-300 hover:border-sage-border hover:shadow-card-hover sm:w-[27.5rem] lg:w-[30rem]"
     >
       <div>
         {/* Visual Preview Header */}
@@ -134,14 +134,15 @@ export default function ProjectCarousel() {
   useEffect(() => {
     const updateMeasurements = () => {
       if (!viewportRef.current || !trackRef.current) return;
-      const viewportW = viewportRef.current.offsetWidth;
+      const viewportW = viewportRef.current.clientWidth;
       const trackW = trackRef.current.scrollWidth;
       const maxDrag = Math.max(0, trackW - viewportW);
       setDragLimit(maxDrag);
 
       const firstCard = trackRef.current.firstElementChild as HTMLElement | null;
       if (firstCard) {
-        setStepWidth(firstCard.offsetWidth + 24);
+        const gap = parseFloat(getComputedStyle(trackRef.current).columnGap) || 24;
+        setStepWidth(firstCard.offsetWidth + gap);
       }
     };
 
@@ -275,7 +276,7 @@ export default function ProjectCarousel() {
 
         <div
           ref={viewportRef}
-          className="w-full cursor-grab overflow-hidden px-6 active:cursor-grabbing md:px-12 lg:px-20"
+          className="w-full cursor-grab overflow-hidden active:cursor-grabbing"
         >
           <motion.div
             ref={trackRef}
@@ -284,7 +285,7 @@ export default function ProjectCarousel() {
             dragConstraints={{ left: -dragLimit, right: 0 }}
             dragElastic={0.1}
             onDragEnd={handleDragEnd}
-            className="flex gap-6 py-2"
+            className="flex w-max gap-6 px-6 py-2 md:px-12 lg:px-20"
           >
             {projectsData.map((project) => (
               <ProjectCard key={project.id} project={project} />
